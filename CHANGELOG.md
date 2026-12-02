@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 For a full diff see [`6.6.1...main`][6.6.1...main].
 
+### Added
+
+- Added support for PHP 8.6 ([#355]), by [@Ruesa18]
+
 ## [`6.6.1`][6.6.1]
 
 For a full diff see [`6.6.0...6.6.1`][6.6.0...6.6.1].
@@ -211,11 +215,13 @@ For a full diff see [`b139b06...1.0.0`][b139b06...1.0.0].
 [#350]: https://github.com/friendsoftwig/twigcs/pull/350
 [#351]: https://github.com/friendsoftwig/twigcs/pull/351
 [#353]: https://github.com/friendsoftwig/twigcs/pull/353
+[#355]: https://github.com/friendsoftwig/twigcs/pull/355
 
 [@cedric-anne]: https://github.com/cedric-anne
 [@kristoftorfs]: https://github.com/kristoftorfs
 [@localheinz]: https://github.com/localheinz
 [@rajeshreeputra]: https://github.com/rajeshreeputra
 [@romainguerrero]: https://github.com/romainguerrero
+[@Ruesa18]: https://github.com/Ruesa18
 [@stof]: https://github.com/stof
 [@zll600]: https://github.com/zll600
