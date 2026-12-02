@@ -6,7 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## Unreleased
 
-For a full diff see [`6.6.1...main`][6.6.1...main].
+For a full diff see [`6.7.0...main`][6.7.0...main].
+
+## [`6.7.0`][6.7.0]
+
+For a full diff see [`6.6.1...6.7.0`][6.6.1...6.7.0].
 
 ### Added
 
@@ -177,6 +181,7 @@ For a full diff see [`b139b06...1.0.0`][b139b06...1.0.0].
 [6.5.0]: https://github.com/friendsoftwig/twigcs/releases/tag/6.5.0
 [6.6.0]: https://github.com/friendsoftwig/twigcs/releases/tag/v6.6.0
 [6.6.1]: https://github.com/friendsoftwig/twigcs/releases/tag/v6.6.1
+[6.7.0]: https://github.com/friendsoftwig/twigcs/releases/tag/v6.7.0
 
 [b139b06...1.0.0]: https://github.com/friendsoftwig/twigcs/compare/b139b06...1.0.0
 [1.0.0...2.0.0]: https://github.com/friendsoftwig/twigcs/compare/1.0.0...2.0.0
@@ -206,7 +211,8 @@ For a full diff see [`b139b06...1.0.0`][b139b06...1.0.0].
 [6.4.0...6.5.0]: https://github.com/friendsoftwig/twigcs/compare/6.4.0...6.5.0
 [6.5.0...6.6.0]: https://github.com/friendsoftwig/twigcs/compare/6.5.0...v6.6.0
 [6.6.0...6.6.1]: https://github.com/friendsoftwig/twigcs/compare/v6.6.0...v6.6.1
-[6.6.1...main]: https://github.com/friendsoftwig/twigcs/compare/v6.6.1...main
+[6.6.1...6.7.0]: https://github.com/friendsoftwig/twigcs/compare/v6.6.1...v6.7.0
+[6.7.0...main]: https://github.com/friendsoftwig/twigcs/compare/v6.7.0...main
 
 [#270]: https://github.com/friendsoftwig/twigcs/pull/270
 [#296]: https://github.com/friendsoftwig/twigcs/pull/296
