@@ -6,7 +6,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## Unreleased
 
-For a full diff see [`6.5.0...main`][6.5.0...main].
+For a full diff see [`6.6.1...main`][6.6.1...main].
+
+## [`6.6.1`][6.6.1]
+
+For a full diff see [`6.6.0...6.6.1`][6.6.0...6.6.1].
+
+### Fixed
+
+- Adjusted registration of commands to support `symfony/console:^8.0.0` ([#353]), by [@romainguerrero]
+
+## [`6.6.0`][6.6.0]
+
+For a full diff see [`6.5.0...6.6.0`][6.5.0...6.6.0].
+
+### Added
+
+- Added support for PHP 8.5 ([#350]), by [@zll600]
+- Added support for `symfony/console:^8.0.0`, `symfony/filesystem:^8.0.0`, and `symfony/finder:^8.0.0` ([#351]), by [@stof]
 
 ## [`6.5.0`][6.5.0]
 
@@ -154,6 +171,8 @@ For a full diff see [`b139b06...1.0.0`][b139b06...1.0.0].
 [6.3.0]: https://github.com/friendsoftwig/twigcs/releases/tag/6.3.0
 [6.4.0]: https://github.com/friendsoftwig/twigcs/releases/tag/6.4.0
 [6.5.0]: https://github.com/friendsoftwig/twigcs/releases/tag/6.5.0
+[6.6.0]: https://github.com/friendsoftwig/twigcs/releases/tag/v6.6.0
+[6.6.1]: https://github.com/friendsoftwig/twigcs/releases/tag/v6.6.1
 
 [b139b06...1.0.0]: https://github.com/friendsoftwig/twigcs/compare/b139b06...1.0.0
 [1.0.0...2.0.0]: https://github.com/friendsoftwig/twigcs/compare/1.0.0...2.0.0
@@ -181,14 +200,22 @@ For a full diff see [`b139b06...1.0.0`][b139b06...1.0.0].
 [6.2.0...6.3.0]: https://github.com/friendsoftwig/twigcs/compare/6.2.0...6.3.0
 [6.3.0...6.4.0]: https://github.com/friendsoftwig/twigcs/compare/6.3.0...6.4.0
 [6.4.0...6.5.0]: https://github.com/friendsoftwig/twigcs/compare/6.4.0...6.5.0
-[6.5.0...main]: https://github.com/friendsoftwig/twigcs/compare/6.5.0...main
+[6.5.0...6.6.0]: https://github.com/friendsoftwig/twigcs/compare/6.5.0...v6.6.0
+[6.6.0...6.6.1]: https://github.com/friendsoftwig/twigcs/compare/v6.6.0...v6.6.1
+[6.6.1...main]: https://github.com/friendsoftwig/twigcs/compare/v6.6.1...main
 
 [#270]: https://github.com/friendsoftwig/twigcs/pull/270
 [#296]: https://github.com/friendsoftwig/twigcs/pull/296
 [#314]: https://github.com/friendsoftwig/twigcs/pull/314
 [#332]: https://github.com/friendsoftwig/twigcs/pull/332
+[#350]: https://github.com/friendsoftwig/twigcs/pull/350
+[#351]: https://github.com/friendsoftwig/twigcs/pull/351
+[#353]: https://github.com/friendsoftwig/twigcs/pull/353
 
 [@cedric-anne]: https://github.com/cedric-anne
 [@kristoftorfs]: https://github.com/kristoftorfs
 [@localheinz]: https://github.com/localheinz
 [@rajeshreeputra]: https://github.com/rajeshreeputra
+[@romainguerrero]: https://github.com/romainguerrero
+[@stof]: https://github.com/stof
+[@zll600]: https://github.com/zll600
