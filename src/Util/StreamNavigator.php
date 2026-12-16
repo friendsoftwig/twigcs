@@ -47,7 +47,7 @@ class StreamNavigator
         return null;
     }
 
-    public static function skipTo(TokenStream $tokens, int $tokenType, ?string $tokenValue = null)
+    public static function skipTo(TokenStream $tokens, int $tokenType, ?string $tokenValue = null): void
     {
         while (!$tokens->isEOF()) {
             $continue = $tokens->getCurrent()->getType() !== $tokenType;
@@ -64,7 +64,7 @@ class StreamNavigator
         }
     }
 
-    public static function skipToOneOf(TokenStream $tokens, array $possibilities)
+    public static function skipToOneOf(TokenStream $tokens, array $possibilities): void
     {
         while (!$tokens->isEOF()) {
             foreach ($possibilities as $possibility) {
@@ -89,7 +89,7 @@ class StreamNavigator
         }
     }
 
-    public static function skip(TokenStream $tokens, int $amount)
+    public static function skip(TokenStream $tokens, int $amount): void
     {
         while (!$tokens->isEOF()) {
             --$amount;

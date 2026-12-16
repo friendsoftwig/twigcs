@@ -7,6 +7,7 @@ use FriendsOfTwig\Twigcs\Rule\RegEngineRule;
 use FriendsOfTwig\Twigcs\Ruleset\Official;
 use FriendsOfTwig\Twigcs\TwigPort\Source;
 use FriendsOfTwig\Twigcs\Validator\Validator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -18,9 +19,7 @@ use PHPUnit\Framework\TestCase;
  */
 final class Twig3FunctionalTest extends TestCase
 {
-    /**
-     * @dataProvider getData
-     */
+    #[DataProvider('getData')]
     public function testExpressions($expression, $expectedViolation, ?array $expectedViolationPosition = null): void
     {
         $lexer = new Lexer();
@@ -46,7 +45,7 @@ final class Twig3FunctionalTest extends TestCase
         }
     }
 
-    public function getData(): array
+    public static function getData(): array
     {
         return [
             // Put one (and only one) space after the start of a delimiter and before the end of a delimiter.

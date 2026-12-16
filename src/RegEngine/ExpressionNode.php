@@ -115,7 +115,7 @@ class ExpressionNode
 
         foreach ($this->children as $child) {
             $childrenLines = explode("\n", $child->getTrace());
-            $childrenLines = array_map(function (string $line) {
+            $childrenLines = array_map(static function (string $line) {
                 return '    '.$line;
             }, $childrenLines);
 

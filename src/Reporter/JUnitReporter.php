@@ -6,7 +6,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 
 class JUnitReporter implements ReporterInterface
 {
-    public function report(OutputInterface $output, array $violations)
+    public function report(OutputInterface $output, array $violations): void
     {
         $filename = null;
         $testsuite = null;

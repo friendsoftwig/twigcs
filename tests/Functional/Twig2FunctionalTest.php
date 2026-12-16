@@ -7,6 +7,7 @@ use FriendsOfTwig\Twigcs\Rule\RegEngineRule;
 use FriendsOfTwig\Twigcs\Ruleset\Official;
 use FriendsOfTwig\Twigcs\TwigPort\Source;
 use FriendsOfTwig\Twigcs\Validator\Validator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -16,9 +17,7 @@ use PHPUnit\Framework\TestCase;
  */
 final class Twig2FunctionalTest extends TestCase
 {
-    /**
-     * @dataProvider getData
-     */
+    #[DataProvider('getData')]
     public function testExpressions($expression, $expectedViolation, ?array $expectedViolationPosition = null): void
     {
         $lexer = new Lexer();
@@ -41,7 +40,7 @@ final class Twig2FunctionalTest extends TestCase
         }
     }
 
-    public function getData(): array
+    public static function getData(): array
     {
         return [
             ['{% for i in (some_array) if  foo %}{{ i }}', 'There should be 1 space between the if and its expression.'],

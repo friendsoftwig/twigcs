@@ -1,19 +1,23 @@
 <?php
 
-$finder = PhpCsFixer\Finder::create()
-    ->exclude(['tests/Fixtures/app/cache', 'vendor'])
+use PhpCsFixer\Config;
+use PhpCsFixer\Finder;
+
+$finder = Finder::create()
+    ->exclude(['.build', 'tests/Fixtures/app/cache', 'vendor'])
     ->ignoreDotFiles(false)
     ->in(__DIR__)
 ;
 
-$config = new PhpCsFixer\Config();
+$config = new Config();
 
 return $config
     ->setCacheFile(__DIR__.'/.build/php-cs-fixer/php-cs-fixer.cache')
     ->setFinder($finder)
     ->setRiskyAllowed(true)
     ->setRules([
-        '@PHPUnit60Migration:risky' => true,
+        '@PHP8x2Migration' => true,
+        '@PHPUnit10x0Migration:risky' => true,
         '@Symfony' => true,
         '@Symfony:risky' => true,
         'align_multiline_comment' => [
@@ -52,6 +56,10 @@ return $config
         ],
         'braces_position' => [
             'allow_single_line_anonymous_functions' => true,
+        ],
+        'declare_strict_types' => false,
+        'fully_qualified_strict_types' => [
+            'import_symbols' => true,
         ],
         'method_argument_space' => [
             'after_heredoc' => false,
@@ -107,6 +115,7 @@ return $config
             ],
             'sort_algorithm' => 'alpha',
         ],
+        'php_unit_attributes' => true,
         'php_unit_internal_class' => true,
         'php_unit_test_case_static_method_calls' => [
             'call_type' => 'self',

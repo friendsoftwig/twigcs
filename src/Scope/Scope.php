@@ -39,7 +39,7 @@ class Scope
     /**
      * When isolated, a scope won't be explored when looking for name usages.
      */
-    public function isolate()
+    public function isolate(): void
     {
         $this->isolated = true;
     }
@@ -78,17 +78,17 @@ class Scope
         return $this->parent ?? $this;
     }
 
-    public function declare(string $name, Token $token)
+    public function declare(string $name, Token $token): void
     {
         $this->queue[] = new Declaration($name, $token, $this);
     }
 
-    public function use(string $name)
+    public function use(string $name): void
     {
         $this->queue[] = new Usage($name);
     }
 
-    public function referenceBlock(string $blockName)
+    public function referenceBlock(string $blockName): void
     {
         $this->queue[] = new BlockReference($blockName);
     }

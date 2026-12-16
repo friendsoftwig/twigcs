@@ -185,7 +185,7 @@ final class ConfigResolver
      *
      * @param string $name
      */
-    private function setOption($name, $value)
+    private function setOption($name, $value): void
     {
         if (!\array_key_exists($name, $this->options)) {
             throw new InvalidConfigurationException(sprintf('Unknown option name: "%s".', $name));

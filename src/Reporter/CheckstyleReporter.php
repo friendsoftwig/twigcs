@@ -6,7 +6,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 
 class CheckstyleReporter implements ReporterInterface
 {
-    public function report(OutputInterface $output, array $violations)
+    public function report(OutputInterface $output, array $violations): void
     {
         $filename = null;
         $filenode = null;

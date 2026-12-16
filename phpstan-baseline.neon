@@ -85,12 +85,6 @@ parameters:
 			path: src/Config/Config.php
 
 		-
-			message: '#^Parameter \#2 \.\.\.\$values of function sprintf expects bool\|float\|int\|string\|null, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Config/Config.php
-
-		-
 			message: '#^Property FriendsOfTwig\\Twigcs\\Config\\Config\:\:\$finders type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -151,12 +145,6 @@ parameters:
 			path: src/Config/ConfigResolver.php
 
 		-
-			message: '#^Call to function method_exists\(\) with FriendsOfTwig\\Twigcs\\Config\\ConfigInterface and ''getDisplay'' will always evaluate to true\.$#'
-			identifier: function.alreadyNarrowedType
-			count: 1
-			path: src/Config/ConfigResolver.php
-
-		-
 			message: '#^Cannot access offset 0 on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 1
@@ -189,12 +177,6 @@ parameters:
 		-
 			message: '#^Method FriendsOfTwig\\Twigcs\\Config\\ConfigResolver\:\:__construct\(\) has parameter \$options with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: src/Config/ConfigResolver.php
-
-		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\Config\\ConfigResolver\:\:computeConfigFiles\(\) should return array\<string\> but returns array\<int, mixed\>\.$#'
-			identifier: return.type
 			count: 1
 			path: src/Config/ConfigResolver.php
 
@@ -273,12 +255,6 @@ parameters:
 		-
 			message: '#^Method FriendsOfTwig\\Twigcs\\Config\\ConfigResolver\:\:separatedContextLessInclude\(\) has parameter \$path with no type specified\.$#'
 			identifier: missingType.parameter
-			count: 1
-			path: src/Config/ConfigResolver.php
-
-		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\Config\\ConfigResolver\:\:setOption\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: src/Config/ConfigResolver.php
 
@@ -391,6 +367,12 @@ parameters:
 			path: src/Config/ConfigResolver.php
 
 		-
+			message: '#^Call to function method_exists\(\) with ''Symfony\\\\Component\\\\Console\\\\Application'' and ''addCommand'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/Console/Application.php
+
+		-
 			message: '#^Parameter \#1 \$commandName of method Symfony\\Component\\Console\\Application\:\:setDefaultCommand\(\) expects string, string\|null given\.$#'
 			identifier: argument.type
 			count: 1
@@ -399,12 +381,6 @@ parameters:
 		-
 			message: '#^Method FriendsOfTwig\\Twigcs\\Console\\ContainerAwareCommand\:\:getContainer\(\) should return FriendsOfTwig\\Twigcs\\Container but returns FriendsOfTwig\\Twigcs\\Container\|null\.$#'
 			identifier: return.type
-			count: 1
-			path: src/Console/ContainerAwareCommand.php
-
-		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\Console\\ContainerAwareCommand\:\:setContainer\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: src/Console/ContainerAwareCommand.php
 
@@ -481,7 +457,7 @@ parameters:
 			path: src/Console/LintCommand.php
 
 		-
-			message: '#^Parameter \#1 \$iterator of function iterator_to_array expects Traversable, mixed given\.$#'
+			message: '#^Parameter \#1 \$iterator of function iterator_to_array expects iterable, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Console/LintCommand.php
@@ -715,42 +691,6 @@ parameters:
 			path: src/Lexer.php
 
 		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\Lexer\:\:lexBlock\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Lexer.php
-
-		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\Lexer\:\:lexComment\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Lexer.php
-
-		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\Lexer\:\:lexExpression\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Lexer.php
-
-		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\Lexer\:\:lexVar\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Lexer.php
-
-		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\Lexer\:\:moveCursor\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Lexer.php
-
-		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\Lexer\:\:pushToken\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Lexer.php
-
-		-
 			message: '#^Parameter \#1 \$pattern of function preg_match expects string, mixed given\.$#'
 			identifier: argument.type
 			count: 3
@@ -865,12 +805,6 @@ parameters:
 			path: src/RegEngine/Checker/Handler.php
 
 		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\RegEngine\\Checker\\Handler\:\:__invoke\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/RegEngine/Checker/Handler.php
-
-		-
 			message: '#^Method FriendsOfTwig\\Twigcs\\RegEngine\\Checker\\Handler\:\:__invoke\(\) has parameter \$captures with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -979,7 +913,7 @@ parameters:
 			path: src/RegEngine/Checker/RuleChecker.php
 
 		-
-			message: '#^Binary operation "\+\=" between \(float\|int\) and mixed results in an error\.$#'
+			message: '#^Binary operation "\+\=" between \(float\<min, max\>\|int\) and mixed results in an error\.$#'
 			identifier: assignOp.invalid
 			count: 1
 			path: src/RegEngine/Checker/RuleChecker.php
@@ -1099,12 +1033,6 @@ parameters:
 			path: src/RegEngine/Checker/RuleChecker.php
 
 		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\RegEngine\\Checker\\RuleChecker\:\:explain\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/RegEngine/Checker/RuleChecker.php
-
-		-
 			message: '#^Method FriendsOfTwig\\Twigcs\\RegEngine\\Checker\\RuleChecker\:\:getLog\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -1131,12 +1059,6 @@ parameters:
 		-
 			message: '#^Method FriendsOfTwig\\Twigcs\\RegEngine\\Checker\\RuleChecker\:\:setRules\(\) has parameter \$rules with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: src/RegEngine/Checker/RuleChecker.php
-
-		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\RegEngine\\Checker\\RuleChecker\:\:subCheck\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: src/RegEngine/Checker/RuleChecker.php
 
@@ -1186,6 +1108,12 @@ parameters:
 			message: '#^Parameter \#3 \.\.\.\$values of function sprintf expects bool\|float\|int\|string\|null, mixed given\.$#'
 			identifier: argument.type
 			count: 1
+			path: src/RegEngine/Checker/RuleChecker.php
+
+		-
+			message: '#^Possibly invalid array key type mixed\.$#'
+			identifier: offsetAccess.invalidOffset
+			count: 3
 			path: src/RegEngine/Checker/RuleChecker.php
 
 		-
@@ -1327,6 +1255,12 @@ parameters:
 			path: src/RegEngine/ExpressionNode.php
 
 		-
+			message: '#^Possibly invalid array key type mixed\.$#'
+			identifier: offsetAccess.invalidOffset
+			count: 1
+			path: src/RegEngine/ExpressionNode.php
+
+		-
 			message: '#^Property FriendsOfTwig\\Twigcs\\RegEngine\\ExpressionNode\:\:\$children type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -1377,12 +1311,6 @@ parameters:
 		-
 			message: '#^Method FriendsOfTwig\\Twigcs\\RegEngine\\Linter\:\:__construct\(\) has parameter \$ruleset with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: src/RegEngine/Linter.php
-
-		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\RegEngine\\Linter\:\:explain\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: src/RegEngine/Linter.php
 
@@ -1821,7 +1749,7 @@ parameters:
 		-
 			message: '#^Cannot access offset ''twigMajorVersion'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
+			count: 6
 			path: src/RegEngine/RulesetBuilder.php
 
 		-
@@ -1981,217 +1909,217 @@ parameters:
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 1 might not exist on array\{0\?\: string, 1\?\: non\-empty\-string, 2\?\: string, 3\?\: string\}\.$#'
+			message: '#^Offset 1 might not exist on array\{\}\|array\{non\-falsy\-string, non\-empty\-string, string, string\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 1
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 1 might not exist on array\{0\?\: string, 1\?\: string, 2\?\: string, 3\?\: string, 4\?\: string, 5\?\: string, 6\?\: string, 7\?\: string, \.\.\.\}\.$#'
+			message: '#^Offset 1 might not exist on array\{\}\|array\{non\-falsy\-string, string, string, string, string, string, string, string, \.\.\.\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 1
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 1 might not exist on array\{0\?\: string, 1\?\: string, 2\?\: string, 3\?\: string, 4\?\: string, 5\?\: string, 6\?\: string, 7\?\: string\}\.$#'
+			message: '#^Offset 1 might not exist on array\{\}\|array\{non\-falsy\-string, string, string, string, string, string, string, string\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 2
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 1 might not exist on array\{0\?\: string, 1\?\: string, 2\?\: string, 3\?\: string, 4\?\: string, 5\?\: string, 6\?\: string\}\.$#'
+			message: '#^Offset 1 might not exist on array\{\}\|array\{non\-falsy\-string, string, string, string, string, string, string\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 1
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 1 might not exist on array\{0\?\: string, 1\?\: string, 2\?\: string, 3\?\: string, 4\?\: string, 5\?\: string\}\.$#'
+			message: '#^Offset 1 might not exist on array\{\}\|array\{non\-falsy\-string, string, string, string, string, string\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 3
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 1 might not exist on array\{0\?\: string, 1\?\: string, 2\?\: string, 3\?\: string, 4\?\: string\}\.$#'
+			message: '#^Offset 1 might not exist on array\{\}\|array\{non\-falsy\-string, string, string, string, string\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 3
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 1 might not exist on array\{0\?\: string, 1\?\: string, 2\?\: string, 3\?\: string\}\.$#'
+			message: '#^Offset 1 might not exist on array\{\}\|array\{non\-falsy\-string, string, string, string\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 1
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 1 might not exist on array\{0\?\: string, 1\?\: string, 2\?\: string\}\.$#'
+			message: '#^Offset 1 might not exist on array\{\}\|array\{non\-falsy\-string, string, string\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 8
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 1 might not exist on array\{0\?\: string, 1\?\: string\}\.$#'
+			message: '#^Offset 1 might not exist on array\{\}\|array\{non\-falsy\-string, string\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 7
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 2 might not exist on array\{0\?\: string, 1\?\: non\-empty\-string, 2\?\: string, 3\?\: string\}\.$#'
+			message: '#^Offset 2 might not exist on array\{\}\|array\{non\-falsy\-string, non\-empty\-string, string, string\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 1
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 2 might not exist on array\{0\?\: string, 1\?\: string, 2\?\: string, 3\?\: string, 4\?\: string, 5\?\: string, 6\?\: string, 7\?\: string, \.\.\.\}\.$#'
+			message: '#^Offset 2 might not exist on array\{\}\|array\{non\-falsy\-string, string, string, string, string, string, string, string, \.\.\.\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 1
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 2 might not exist on array\{0\?\: string, 1\?\: string, 2\?\: string, 3\?\: string, 4\?\: string, 5\?\: string, 6\?\: string, 7\?\: string\}\.$#'
+			message: '#^Offset 2 might not exist on array\{\}\|array\{non\-falsy\-string, string, string, string, string, string, string, string\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 2
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 2 might not exist on array\{0\?\: string, 1\?\: string, 2\?\: string, 3\?\: string, 4\?\: string, 5\?\: string, 6\?\: string\}\.$#'
+			message: '#^Offset 2 might not exist on array\{\}\|array\{non\-falsy\-string, string, string, string, string, string, string\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 1
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 2 might not exist on array\{0\?\: string, 1\?\: string, 2\?\: string, 3\?\: string, 4\?\: string, 5\?\: string\}\.$#'
+			message: '#^Offset 2 might not exist on array\{\}\|array\{non\-falsy\-string, string, string, string, string, string\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 3
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 2 might not exist on array\{0\?\: string, 1\?\: string, 2\?\: string, 3\?\: string, 4\?\: string\}\.$#'
+			message: '#^Offset 2 might not exist on array\{\}\|array\{non\-falsy\-string, string, string, string, string\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 3
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 2 might not exist on array\{0\?\: string, 1\?\: string, 2\?\: string, 3\?\: string\}\.$#'
+			message: '#^Offset 2 might not exist on array\{\}\|array\{non\-falsy\-string, string, string, string\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 1
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 2 might not exist on array\{0\?\: string, 1\?\: string, 2\?\: string\}\.$#'
+			message: '#^Offset 2 might not exist on array\{\}\|array\{non\-falsy\-string, string, string\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 8
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 3 might not exist on array\{0\?\: string, 1\?\: string, 2\?\: string, 3\?\: string, 4\?\: string, 5\?\: string, 6\?\: string, 7\?\: string, \.\.\.\}\.$#'
+			message: '#^Offset 3 might not exist on array\{\}\|array\{non\-falsy\-string, string, string, string, string, string, string, string, \.\.\.\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 1
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 3 might not exist on array\{0\?\: string, 1\?\: string, 2\?\: string, 3\?\: string, 4\?\: string, 5\?\: string, 6\?\: string, 7\?\: string\}\.$#'
+			message: '#^Offset 3 might not exist on array\{\}\|array\{non\-falsy\-string, string, string, string, string, string, string, string\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 2
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 3 might not exist on array\{0\?\: string, 1\?\: string, 2\?\: string, 3\?\: string, 4\?\: string, 5\?\: string, 6\?\: string\}\.$#'
+			message: '#^Offset 3 might not exist on array\{\}\|array\{non\-falsy\-string, string, string, string, string, string, string\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 1
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 3 might not exist on array\{0\?\: string, 1\?\: string, 2\?\: string, 3\?\: string, 4\?\: string, 5\?\: string\}\.$#'
+			message: '#^Offset 3 might not exist on array\{\}\|array\{non\-falsy\-string, string, string, string, string, string\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 3
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 3 might not exist on array\{0\?\: string, 1\?\: string, 2\?\: string, 3\?\: string, 4\?\: string\}\.$#'
+			message: '#^Offset 3 might not exist on array\{\}\|array\{non\-falsy\-string, string, string, string, string\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 3
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 3 might not exist on array\{0\?\: string, 1\?\: string, 2\?\: string, 3\?\: string\}\.$#'
+			message: '#^Offset 3 might not exist on array\{\}\|array\{non\-falsy\-string, string, string, string\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 1
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 4 might not exist on array\{0\?\: string, 1\?\: string, 2\?\: string, 3\?\: string, 4\?\: string, 5\?\: string, 6\?\: string, 7\?\: string, \.\.\.\}\.$#'
+			message: '#^Offset 4 might not exist on array\{\}\|array\{non\-falsy\-string, string, string, string, string, string, string, string, \.\.\.\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 1
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 4 might not exist on array\{0\?\: string, 1\?\: string, 2\?\: string, 3\?\: string, 4\?\: string, 5\?\: string, 6\?\: string, 7\?\: string\}\.$#'
+			message: '#^Offset 4 might not exist on array\{\}\|array\{non\-falsy\-string, string, string, string, string, string, string, string\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 2
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 4 might not exist on array\{0\?\: string, 1\?\: string, 2\?\: string, 3\?\: string, 4\?\: string, 5\?\: string, 6\?\: string\}\.$#'
+			message: '#^Offset 4 might not exist on array\{\}\|array\{non\-falsy\-string, string, string, string, string, string, string\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 1
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 4 might not exist on array\{0\?\: string, 1\?\: string, 2\?\: string, 3\?\: string, 4\?\: string, 5\?\: string\}\.$#'
+			message: '#^Offset 4 might not exist on array\{\}\|array\{non\-falsy\-string, string, string, string, string, string\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 3
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 4 might not exist on array\{0\?\: string, 1\?\: string, 2\?\: string, 3\?\: string, 4\?\: string\}\.$#'
+			message: '#^Offset 4 might not exist on array\{\}\|array\{non\-falsy\-string, string, string, string, string\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 2
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 5 might not exist on array\{0\?\: string, 1\?\: string, 2\?\: string, 3\?\: string, 4\?\: string, 5\?\: string, 6\?\: string, 7\?\: string, \.\.\.\}\.$#'
+			message: '#^Offset 5 might not exist on array\{\}\|array\{non\-falsy\-string, string, string, string, string, string, string, string, \.\.\.\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 1
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 5 might not exist on array\{0\?\: string, 1\?\: string, 2\?\: string, 3\?\: string, 4\?\: string, 5\?\: string, 6\?\: string, 7\?\: string\}\.$#'
+			message: '#^Offset 5 might not exist on array\{\}\|array\{non\-falsy\-string, string, string, string, string, string, string, string\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 2
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 5 might not exist on array\{0\?\: string, 1\?\: string, 2\?\: string, 3\?\: string, 4\?\: string, 5\?\: string, 6\?\: string\}\.$#'
+			message: '#^Offset 5 might not exist on array\{\}\|array\{non\-falsy\-string, string, string, string, string, string, string\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 1
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 5 might not exist on array\{0\?\: string, 1\?\: string, 2\?\: string, 3\?\: string, 4\?\: string, 5\?\: string\}\.$#'
+			message: '#^Offset 5 might not exist on array\{\}\|array\{non\-falsy\-string, string, string, string, string, string\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 3
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 6 might not exist on array\{0\?\: string, 1\?\: string, 2\?\: string, 3\?\: string, 4\?\: string, 5\?\: string, 6\?\: string, 7\?\: string\}\.$#'
+			message: '#^Offset 6 might not exist on array\{\}\|array\{non\-falsy\-string, string, string, string, string, string, string, string\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 1
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 6 might not exist on array\{0\?\: string, 1\?\: string, 2\?\: string, 3\?\: string, 4\?\: string, 5\?\: string, 6\?\: string\}\.$#'
+			message: '#^Offset 6 might not exist on array\{\}\|array\{non\-falsy\-string, string, string, string, string, string, string\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 1
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 7 might not exist on array\{0\?\: string, 1\?\: string, 2\?\: string, 3\?\: string, 4\?\: string, 5\?\: string, 6\?\: string, 7\?\: string\}\.$#'
+			message: '#^Offset 7 might not exist on array\{\}\|array\{non\-falsy\-string, string, string, string, string, string, string, string\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 1
 			path: src/RegEngine/RulesetConfigurator.php
 
 		-
-			message: '#^Offset 8 might not exist on array\{0\?\: string, 1\?\: string, 2\?\: string, 3\?\: string, 4\?\: string, 5\?\: string, 6\?\: string, 7\?\: string, \.\.\.\}\.$#'
+			message: '#^Offset 8 might not exist on array\{\}\|array\{non\-falsy\-string, string, string, string, string, string, string, string, \.\.\.\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 1
 			path: src/RegEngine/RulesetConfigurator.php
@@ -2227,19 +2155,7 @@ parameters:
 			path: src/RegEngine/ScopedExpression.php
 
 		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\RegEngine\\ScopedExpression\:\:close\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/RegEngine/ScopedExpression.php
-
-		-
 			message: '#^Method FriendsOfTwig\\Twigcs\\RegEngine\\ScopedExpression\:\:debug\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/RegEngine/ScopedExpression.php
-
-		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\RegEngine\\ScopedExpression\:\:enqueue\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/RegEngine/ScopedExpression.php
@@ -2263,12 +2179,6 @@ parameters:
 			path: src/RegEngine/ScopedExpression.php
 
 		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\RegEngine\\ScopedExpression\:\:enqueueString\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/RegEngine/ScopedExpression.php
-
-		-
 			message: '#^Method FriendsOfTwig\\Twigcs\\RegEngine\\ScopedExpression\:\:enqueueString\(\) has parameter \$string with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
@@ -2287,20 +2197,8 @@ parameters:
 			path: src/RegEngine/ScopedExpression.php
 
 		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\RegEngine\\ScopedExpression\:\:push\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/RegEngine/ScopedExpression.php
-
-		-
 			message: '#^Method FriendsOfTwig\\Twigcs\\RegEngine\\ScopedExpression\:\:push\(\) has parameter \$item with no type specified\.$#'
 			identifier: missingType.parameter
-			count: 1
-			path: src/RegEngine/ScopedExpression.php
-
-		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\RegEngine\\ScopedExpression\:\:rollback\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: src/RegEngine/ScopedExpression.php
 
@@ -2371,12 +2269,6 @@ parameters:
 			path: src/RegEngine/ScopedExpression.php
 
 		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\Reporter\\CheckstyleReporter\:\:report\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Reporter/CheckstyleReporter.php
-
-		-
 			message: '#^Parameter \#1 \$messages of method Symfony\\Component\\Console\\Output\\OutputInterface\:\:writeln\(\) expects iterable\|string, string\|false given\.$#'
 			identifier: argument.type
 			count: 1
@@ -2389,40 +2281,10 @@ parameters:
 			path: src/Reporter/CheckstyleReporter.php
 
 		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\Reporter\\ConsoleReporter\:\:report\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Reporter/ConsoleReporter.php
-
-		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\Reporter\\CsvReporter\:\:report\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Reporter/CsvReporter.php
-
-		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\Reporter\\EmacsReporter\:\:report\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Reporter/EmacsReporter.php
-
-		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\Reporter\\GithubActionReporter\:\:report\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Reporter/GithubActionReporter.php
-
-		-
 			message: '#^Parameter \#1 \$str of function strtr expects string, int given\.$#'
 			identifier: argument.type
 			count: 2
 			path: src/Reporter/GithubActionReporter.php
-
-		-
-			message: '#^Cannot access offset ''failures'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/Reporter/JUnitReporter.php
 
 		-
 			message: '#^Cannot access offset 0 on mixed\.$#'
@@ -2449,12 +2311,6 @@ parameters:
 			path: src/Reporter/JUnitReporter.php
 
 		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\Reporter\\JUnitReporter\:\:report\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Reporter/JUnitReporter.php
-
-		-
 			message: '#^Parameter \#1 \$messages of method Symfony\\Component\\Console\\Output\\OutputInterface\:\:writeln\(\) expects iterable\|string, string\|false given\.$#'
 			identifier: argument.type
 			count: 1
@@ -2464,12 +2320,6 @@ parameters:
 			message: '#^Cannot access an offset on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 2
-			path: src/Reporter/JsonReporter.php
-
-		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\Reporter\\JsonReporter\:\:report\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
 			path: src/Reporter/JsonReporter.php
 
 		-
@@ -2493,24 +2343,6 @@ parameters:
 		-
 			message: '#^Method FriendsOfTwig\\Twigcs\\Rule\\AbstractRule\:\:collect\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: src/Rule/AbstractRule.php
-
-		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\Rule\\AbstractRule\:\:skip\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Rule/AbstractRule.php
-
-		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\Rule\\AbstractRule\:\:skipTo\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Rule/AbstractRule.php
-
-		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\Rule\\AbstractRule\:\:skipToOneOf\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: src/Rule/AbstractRule.php
 
@@ -2620,6 +2452,12 @@ parameters:
 			message: '#^Parameter \#4 \$reason of method FriendsOfTwig\\Twigcs\\Rule\\AbstractRule\:\:createViolation\(\) expects string, mixed given\.$#'
 			identifier: argument.type
 			count: 1
+			path: src/Rule/RegEngineRule.php
+
+		-
+			message: '#^Possibly invalid array key type mixed\.$#'
+			identifier: offsetAccess.invalidOffset
+			count: 2
 			path: src/Rule/RegEngineRule.php
 
 		-
@@ -2797,12 +2635,6 @@ parameters:
 			path: src/Rule/UnusedVariable.php
 
 		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\Ruleset\\Official\:\:setTemplateResolver\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Ruleset/Official.php
-
-		-
 			message: '#^Method FriendsOfTwig\\Twigcs\\Ruleset\\TemplateResolverAwareInterface\:\:setTemplateResolver\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -2923,12 +2755,6 @@ parameters:
 			path: src/Scope/FlattenedScope.php
 
 		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\Scope\\Scope\:\:declare\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Scope/Scope.php
-
-		-
 			message: '#^Method FriendsOfTwig\\Twigcs\\Scope\\Scope\:\:getParent\(\) should return FriendsOfTwig\\Twigcs\\Scope\\Scope but returns FriendsOfTwig\\Twigcs\\Scope\\Scope\|null\.$#'
 			identifier: return.type
 			count: 1
@@ -2937,24 +2763,6 @@ parameters:
 		-
 			message: '#^Method FriendsOfTwig\\Twigcs\\Scope\\Scope\:\:getQueue\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: src/Scope/Scope.php
-
-		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\Scope\\Scope\:\:isolate\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Scope/Scope.php
-
-		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\Scope\\Scope\:\:referenceBlock\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Scope/Scope.php
-
-		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\Scope\\Scope\:\:use\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: src/Scope/Scope.php
 
@@ -3289,12 +3097,6 @@ parameters:
 			path: src/TwigPort/TokenStream.php
 
 		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\TwigPort\\TokenStream\:\:injectTokens\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/TwigPort/TokenStream.php
-
-		-
 			message: '#^Method FriendsOfTwig\\Twigcs\\TwigPort\\TokenStream\:\:injectTokens\(\) has parameter \$tokens with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -3352,6 +3154,12 @@ parameters:
 			message: '#^Parameter \#1 \$type of static method FriendsOfTwig\\Twigcs\\TwigPort\\Token\:\:typeToEnglish\(\) expects int, mixed given\.$#'
 			identifier: argument.type
 			count: 2
+			path: src/TwigPort/TokenStream.php
+
+		-
+			message: '#^Parameter \#2 \$array of function implode expects array\<string\>, array given\.$#'
+			identifier: argument.type
+			count: 1
 			path: src/TwigPort/TokenStream.php
 
 		-
@@ -3525,7 +3333,7 @@ parameters:
 		-
 			message: '#^Cannot access offset \(float\|int\) on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
-			count: 5
+			count: 4
 			path: src/TwigPort/TwigLexer.php
 
 		-
@@ -3537,7 +3345,7 @@ parameters:
 		-
 			message: '#^Cannot access offset 1 on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
-			count: 19
+			count: 20
 			path: src/TwigPort/TwigLexer.php
 
 		-
@@ -3549,7 +3357,7 @@ parameters:
 		-
 			message: '#^Cannot access offset mixed on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
-			count: 11
+			count: 12
 			path: src/TwigPort/TwigLexer.php
 
 		-
@@ -3561,13 +3369,7 @@ parameters:
 		-
 			message: '#^Cannot use array destructuring on mixed\.$#'
 			identifier: offsetAccess.nonArray
-			count: 2
-			path: src/TwigPort/TwigLexer.php
-
-		-
-			message: '#^Cannot use array destructuring on null\.$#'
-			identifier: offsetAccess.nonArray
-			count: 1
+			count: 3
 			path: src/TwigPort/TwigLexer.php
 
 		-
@@ -3583,86 +3385,14 @@ parameters:
 			path: src/TwigPort/TwigLexer.php
 
 		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\TwigPort\\TwigLexer\:\:lexBlock\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/TwigPort/TwigLexer.php
-
-		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\TwigPort\\TwigLexer\:\:lexComment\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/TwigPort/TwigLexer.php
-
-		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\TwigPort\\TwigLexer\:\:lexData\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/TwigPort/TwigLexer.php
-
-		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\TwigPort\\TwigLexer\:\:lexExpression\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/TwigPort/TwigLexer.php
-
-		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\TwigPort\\TwigLexer\:\:lexInterpolation\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/TwigPort/TwigLexer.php
-
-		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\TwigPort\\TwigLexer\:\:lexRawData\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/TwigPort/TwigLexer.php
-
-		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\TwigPort\\TwigLexer\:\:lexString\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/TwigPort/TwigLexer.php
-
-		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\TwigPort\\TwigLexer\:\:lexVar\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/TwigPort/TwigLexer.php
-
-		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\TwigPort\\TwigLexer\:\:moveCursor\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/TwigPort/TwigLexer.php
-
-		-
 			message: '#^Method FriendsOfTwig\\Twigcs\\TwigPort\\TwigLexer\:\:moveCursor\(\) has parameter \$text with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: src/TwigPort/TwigLexer.php
 
 		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\TwigPort\\TwigLexer\:\:popState\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/TwigPort/TwigLexer.php
-
-		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\TwigPort\\TwigLexer\:\:pushState\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/TwigPort/TwigLexer.php
-
-		-
 			message: '#^Method FriendsOfTwig\\Twigcs\\TwigPort\\TwigLexer\:\:pushState\(\) has parameter \$state with no type specified\.$#'
 			identifier: missingType.parameter
-			count: 1
-			path: src/TwigPort/TwigLexer.php
-
-		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\TwigPort\\TwigLexer\:\:pushToken\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: src/TwigPort/TwigLexer.php
 
@@ -3685,9 +3415,15 @@ parameters:
 			path: src/TwigPort/TwigLexer.php
 
 		-
+			message: '#^Offset 0\|1\|2\|3\|4\|5\|6\|8\|10 might not exist on ''\!\=''\|''%%''\|''\*''\|''\*\*''\|''\+''\|''\-''\|''\.\.''\|''/''\|''//''\|''\<''\|''\<\=''\|''\<\=\>''\|''\=''\|''\=\=''\|''\>''\|''\>\=''\|''\?\?''\|''and''\|''b\-and''\|''b\-or''\|''b\-xor''\|''ends with''\|''in''\|''is''\|''is not''\|''matches''\|''not''\|''not in''\|''or''\|''starts with''\|''~''\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: src/TwigPort/TwigLexer.php
+
+		-
 			message: '#^Parameter \#1 \$array of function array_pop expects array, mixed given\.$#'
 			identifier: argument.type
-			count: 4
+			count: 5
 			path: src/TwigPort/TwigLexer.php
 
 		-
@@ -3739,6 +3475,12 @@ parameters:
 			path: src/TwigPort/TwigLexer.php
 
 		-
+			message: '#^Parameter \#1 \$tokens of class FriendsOfTwig\\Twigcs\\TwigPort\\TokenStream constructor expects array, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/TwigPort/TwigLexer.php
+
+		-
 			message: '#^Parameter \#1 \$type of class FriendsOfTwig\\Twigcs\\TwigPort\\Token constructor expects int, mixed given\.$#'
 			identifier: argument.type
 			count: 1
@@ -3769,6 +3511,12 @@ parameters:
 			path: src/TwigPort/TwigLexer.php
 
 		-
+			message: '#^Parameter \#2 \$source of class FriendsOfTwig\\Twigcs\\TwigPort\\TokenStream constructor expects FriendsOfTwig\\Twigcs\\TwigPort\\Source\|null, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/TwigPort/TwigLexer.php
+
+		-
 			message: '#^Parameter \#2 \$subject of function preg_match expects string, mixed given\.$#'
 			identifier: argument.type
 			count: 16
@@ -3783,7 +3531,7 @@ parameters:
 		-
 			message: '#^Parameter \#3 \$columnno of class FriendsOfTwig\\Twigcs\\TwigPort\\SyntaxError constructor expects int, mixed given\.$#'
 			identifier: argument.type
-			count: 8
+			count: 9
 			path: src/TwigPort/TwigLexer.php
 
 		-
@@ -3801,7 +3549,7 @@ parameters:
 		-
 			message: '#^Parameter \#4 \$source of class FriendsOfTwig\\Twigcs\\TwigPort\\SyntaxError constructor expects FriendsOfTwig\\Twigcs\\TwigPort\\Source\|null, mixed given\.$#'
 			identifier: argument.type
-			count: 8
+			count: 9
 			path: src/TwigPort/TwigLexer.php
 
 		-
@@ -3909,24 +3657,6 @@ parameters:
 		-
 			message: '#^Cannot access offset ''value'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/Util/StreamNavigator.php
-
-		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\Util\\StreamNavigator\:\:skip\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Util/StreamNavigator.php
-
-		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\Util\\StreamNavigator\:\:skipTo\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Util/StreamNavigator.php
-
-		-
-			message: '#^Method FriendsOfTwig\\Twigcs\\Util\\StreamNavigator\:\:skipToOneOf\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: src/Util/StreamNavigator.php
 
@@ -4109,6 +3839,12 @@ parameters:
 			identifier: argument.type
 			count: 2
 			path: tests/Functional/Twig3FunctionalTest.php
+
+		-
+			message: '#^Call to function method_exists\(\) with ''Symfony\\\\Component\\\\Console\\\\Application'' and ''addCommand'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: tests/Unit/Console/ApplicationTest.php
 
 		-
 			message: '#^Cannot access offset 0 on mixed\.$#'

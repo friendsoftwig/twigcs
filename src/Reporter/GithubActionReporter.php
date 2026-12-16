@@ -33,7 +33,7 @@ class GithubActionReporter implements ReporterInterface
         $this->reporter = $reporter;
     }
 
-    public function report(OutputInterface $output, array $violations)
+    public function report(OutputInterface $output, array $violations): void
     {
         foreach ($violations as $violation) {
             $output->writeln(sprintf(

@@ -2,9 +2,22 @@ includes:
 	- phpstan-baseline.neon
 
 parameters:
+	ignoreErrors:
+		# Fallback for Symfony Console < 7.4: Application::add() does not exist anymore in Symfony Console 8.0
+		-
+			identifier: staticMethod.notFound
+			path: src/Console/Application.php
+			reportUnmatched: false
+		-
+			identifier: return.type
+			path: src/Console/Application.php
+			reportUnmatched: false
+
 	inferPrivatePropertyTypeFromConstructor: true
 
 	level: max
+
+	phpVersion: 80200
 
 	paths:
 		- src/

@@ -191,7 +191,7 @@ class RulesetBuilder
 
     public function using($vars, array $rules): array
     {
-        return array_map(function ($rule) use ($vars) {
+        return array_map(static function ($rule) use ($vars) {
             array_unshift($rule, $vars);
 
             return $rule;

@@ -34,17 +34,26 @@ class Application extends BaseApplication
             $command->setContainer($this->container);
         }
 
-        // Symfony Console 8.0+ uses addCommand(), earlier versions use add()
+        // Symfony Console 7.4+ provides addCommand(), earlier versions only provide add()
         if (method_exists(BaseApplication::class, 'addCommand')) {
-            // @phpstan-ignore-next-line staticMethod.notFound - addCommand method exists only on Symfony Console 8.0+
             return parent::addCommand($command);
         }
 
-        // For Symfony Console < 8.0, ensure we only pass Command instances
+        // For Symfony Console < 7.4, ensure we only pass Command instances
         if (!$command instanceof Command) {
-            throw new \InvalidArgumentException('Command must be an instance of '.Command::class.' for Symfony Console < 8.0');
+            throw new \InvalidArgumentException('Command must be an instance of '.Command::class.' for Symfony Console < 7.4');
         }
 
         return parent::add($command);
+    }
+
+    /**
+     * Symfony Console < 8.0 registers its default commands through add() when a subclass overrides
+     * addCommand() but not add(), which is deprecated since Symfony Console 7.4. Overriding add()
+     * makes every registration go through addCommand().
+     */
+    public function add(Command $command): ?Command
+    {
+        return $this->addCommand($command);
     }
 }

@@ -109,7 +109,7 @@ class LintCommand extends ContainerAwareCommand
             return $violations;
         }
 
-        return array_filter($violations, function (Violation $violation) use ($severityLevel) {
+        return array_filter($violations, static function (Violation $violation) use ($severityLevel) {
             return $violation->getSeverity() > $severityLevel;
         });
     }

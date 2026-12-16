@@ -38,7 +38,7 @@ class RuleChecker
         }
     }
 
-    public function explain()
+    public function explain(): void
     {
         $this->explain = true;
     }
@@ -48,7 +48,7 @@ class RuleChecker
         return $this->log;
     }
 
-    public function subCheck(Report $report, string $ruleset, Capture $capture)
+    public function subCheck(Report $report, string $ruleset, Capture $capture): void
     {
         $this->check($report, $ruleset, $capture->getText(), $capture->getOffsetsMap(), $capture->getOffset());
     }

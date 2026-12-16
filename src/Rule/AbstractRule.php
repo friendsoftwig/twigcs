@@ -45,18 +45,18 @@ abstract class AbstractRule
         return StreamNavigator::getNextSignificantToken($tokens, $skip);
     }
 
-    protected function skipTo(TokenStream $tokens, int $tokenType, ?string $tokenValue = null)
+    protected function skipTo(TokenStream $tokens, int $tokenType, ?string $tokenValue = null): void
     {
-        return StreamNavigator::skipTo($tokens, $tokenType, $tokenValue);
+        StreamNavigator::skipTo($tokens, $tokenType, $tokenValue);
     }
 
-    protected function skipToOneOf(TokenStream $tokens, array $possibilities)
+    protected function skipToOneOf(TokenStream $tokens, array $possibilities): void
     {
-        return StreamNavigator::skipToOneOf($tokens, $possibilities);
+        StreamNavigator::skipToOneOf($tokens, $possibilities);
     }
 
-    protected function skip(TokenStream $tokens, int $amount)
+    protected function skip(TokenStream $tokens, int $amount): void
     {
-        return StreamNavigator::skip($tokens, $amount);
+        StreamNavigator::skip($tokens, $amount);
     }
 }

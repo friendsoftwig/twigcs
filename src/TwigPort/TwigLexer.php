@@ -231,7 +231,7 @@ class TwigLexer
         $this->pushToken(/* Token::EOF_TYPE */ -1);
 
         if (!empty($this->brackets)) {
-            list($expect, $lineno) = array_pop($this->brackets);
+            [$expect, $lineno] = array_pop($this->brackets);
 
             throw new SyntaxError(sprintf('Unclosed "%s".', $expect), $lineno, $this->columnno, $this->source);
         }
@@ -239,7 +239,7 @@ class TwigLexer
         return new TokenStream($this->tokens, $this->source);
     }
 
-    protected function lexData()
+    protected function lexData(): void
     {
         // if no matches are left we return the rest of the template as simple text token
         if ($this->position === \count($this->positions[0]) - 1) {
@@ -308,7 +308,7 @@ class TwigLexer
         }
     }
 
-    protected function lexBlock()
+    protected function lexBlock(): void
     {
         if (empty($this->brackets) && preg_match($this->regexes['lex_block'], $this->code, $match, 0, $this->cursor)) {
             $this->pushToken(/* Token::BLOCK_END_TYPE */ 3);
@@ -319,7 +319,7 @@ class TwigLexer
         }
     }
 
-    protected function lexVar()
+    protected function lexVar(): void
     {
         if (empty($this->brackets) && preg_match($this->regexes['lex_var'], $this->code, $match, 0, $this->cursor)) {
             $this->pushToken(/* Token::VAR_END_TYPE */ 4);
@@ -330,7 +330,7 @@ class TwigLexer
         }
     }
 
-    protected function lexExpression()
+    protected function lexExpression(): void
     {
         // whitespace
         if (preg_match('/\s+/A', $this->code, $match, 0, $this->cursor)) {
@@ -378,7 +378,7 @@ class TwigLexer
                     throw new SyntaxError(sprintf('Unexpected "%s".', $this->code[$this->cursor]), $this->lineno, $this->columnno, $this->source);
                 }
 
-                list($expect, $lineno) = array_pop($this->brackets);
+                [$expect, $lineno] = array_pop($this->brackets);
 
                 if ($this->code[$this->cursor] !== strtr($expect, '([{', ')]}')) {
                     throw new SyntaxError(sprintf('Unclosed "%s".', $expect), $lineno, $this->columnno, $this->source);
@@ -405,7 +405,7 @@ class TwigLexer
         }
     }
 
-    protected function lexRawData()
+    protected function lexRawData(): void
     {
         if (!preg_match($this->regexes['lex_raw_data'], $this->code, $match, \PREG_OFFSET_CAPTURE, $this->cursor)) {
             throw new SyntaxError('Unexpected end of file: Unclosed "verbatim" block.', $this->lineno, $this->columnno, $this->source);
@@ -429,7 +429,7 @@ class TwigLexer
         $this->pushToken(/* Token::TEXT_TYPE */ 0, $text);
     }
 
-    protected function lexComment()
+    protected function lexComment(): void
     {
         if (!preg_match($this->regexes['lex_comment'], $this->code, $match, \PREG_OFFSET_CAPTURE, $this->cursor)) {
             throw new SyntaxError('Unclosed comment.', $this->lineno, $this->columnno, $this->source);
@@ -438,7 +438,7 @@ class TwigLexer
         $this->moveCursor(substr($this->code, $this->cursor, $match[0][1] - $this->cursor).$match[0][0]);
     }
 
-    protected function lexString()
+    protected function lexString(): void
     {
         if (preg_match($this->regexes['interpolation_start'], $this->code, $match, 0, $this->cursor)) {
             $this->brackets[] = [$this->options['interpolation'][0], $this->lineno];
@@ -449,7 +449,7 @@ class TwigLexer
             $this->pushToken(/* Token::STRING_TYPE */ 7, stripcslashes($match[0]));
             $this->moveCursor($match[0]);
         } elseif (preg_match(self::REGEX_DQ_STRING_DELIM, $this->code, $match, 0, $this->cursor)) {
-            list($expect, $lineno) = array_pop($this->brackets);
+            [$expect, $lineno] = array_pop($this->brackets);
 
             if ('"' !== $this->code[$this->cursor]) {
                 throw new SyntaxError(sprintf('Unclosed "%s".', $expect), $lineno, $this->columnno, $this->source);
@@ -463,7 +463,7 @@ class TwigLexer
         }
     }
 
-    protected function lexInterpolation()
+    protected function lexInterpolation(): void
     {
         $bracket = end($this->brackets);
 
@@ -477,7 +477,7 @@ class TwigLexer
         }
     }
 
-    protected function pushToken($type, $value = '')
+    protected function pushToken($type, $value = ''): void
     {
         // do not push empty text tokens
         if (/* Token::TEXT_TYPE */ 0 === $type && '' === $value) {
@@ -487,7 +487,7 @@ class TwigLexer
         $this->tokens[] = new Token($type, $value, $this->lineno, $this->columnno);
     }
 
-    protected function moveCursor($text)
+    protected function moveCursor($text): void
     {
         $this->cursor += \strlen($text);
         $this->lineno += substr_count($text, "\n");
@@ -524,13 +524,13 @@ class TwigLexer
         return '/'.implode('|', $regex).'/A';
     }
 
-    protected function pushState($state)
+    protected function pushState($state): void
     {
         $this->states[] = $this->state;
         $this->state = $state;
     }
 
-    protected function popState()
+    protected function popState(): void
     {
         if (0 === \count($this->states)) {
             throw new \LogicException('Cannot pop state without a previous state.');

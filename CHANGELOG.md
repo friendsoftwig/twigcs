@@ -8,6 +8,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 For a full diff see [`6.7.0...main`][6.7.0...main].
 
+### Changed
+
+- Dropped support for PHP 8.0 and PHP 8.1
+- Dropped support for `symfony/console`, `symfony/filesystem`, and `symfony/finder` versions older than `6.4.0`
+- Added `void` return types to methods that do not return a value, including `ReporterInterface::report()` implementations and `AbstractRule::skip()`, `AbstractRule::skipTo()`, and `AbstractRule::skipToOneOf()`
+
+### Fixed
+
+- Avoided the deprecated `Application::add()` call when registering default commands with `symfony/console:^7.4.0`
+
 ## [`6.7.0`][6.7.0]
 
 For a full diff see [`6.6.1...6.7.0`][6.6.1...6.7.0].
