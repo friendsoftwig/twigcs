@@ -13,11 +13,11 @@ jobs:
     strategy:
       matrix:
         php-version:
-          - "8.0"
+          - "8.2"
 
     steps:
       - name: "Checkout"
-        uses: "actions/checkout@v4"
+        uses: "actions/checkout@v5"
 
       - name: "Set up PHP"
         uses: "shivammathur/setup-php@v2"
@@ -46,11 +46,11 @@ jobs:
     strategy:
       matrix:
         php-version:
-          - "8.0"
+          - "8.2"
 
     steps:
       - name: "Checkout"
-        uses: "actions/checkout@v4"
+        uses: "actions/checkout@v5"
 
       - name: "Set up PHP"
         uses: "shivammathur/setup-php@v2"
@@ -72,11 +72,12 @@ jobs:
     strategy:
       matrix:
         php-version:
-          - "8.0"
+          # maglnet/composer-require-checker requires PHP >= 8.4
+          - "8.4"
 
     steps:
       - name: "Checkout"
-        uses: "actions/checkout@v4"
+        uses: "actions/checkout@v5"
 
       - name: "Set up PHP"
         uses: "shivammathur/setup-php@v2"
@@ -98,11 +99,11 @@ jobs:
     strategy:
       matrix:
         php-version:
-          - "8.0"
+          - "8.2"
 
     steps:
       - name: "Checkout"
-        uses: "actions/checkout@v4"
+        uses: "actions/checkout@v5"
 
       - name: "Set up PHP"
         uses: "shivammathur/setup-php@v2"
@@ -130,11 +131,11 @@ jobs:
     strategy:
       matrix:
         php-version:
-          - "8.0"
+          - "8.2"
 
     steps:
       - name: "Checkout"
-        uses: "actions/checkout@v4"
+        uses: "actions/checkout@v5"
 
       - name: "Set up PHP"
         uses: "shivammathur/setup-php@v2"
@@ -149,24 +150,28 @@ jobs:
         run: ".phive/phpstan --ansi --configuration=phpstan.neon --memory-limit=-1"
 
   tests:
-    name: "Tests"
+    name: "Tests (PHP ${{ matrix.php-version }}, ${{ matrix.dependencies }} dependencies)"
 
     runs-on: "ubuntu-latest"
 
     strategy:
+      fail-fast: false
       matrix:
         php-version:
-          - "8.0"
-          - "8.1"
           - "8.2"
           - "8.3"
           - "8.4"
           - "8.5"
           - "8.6"
+        dependencies:
+          - "highest"
+        include:
+          - php-version: "8.2"
+            dependencies: "lowest"
 
     steps:
       - name: "Checkout"
-        uses: "actions/checkout@v4"
+        uses: "actions/checkout@v5"
 
       - name: "Set up PHP"
         uses: "shivammathur/setup-php@v2"
@@ -174,8 +179,13 @@ jobs:
           coverage: "none"
           php-version: "${{ matrix.php-version }}"
 
-      - name: "Install dependencies with composer"
-        run: "composer install --ansi --no-progress"
+      - name: "Install highest dependencies with composer"
+        if: "matrix.dependencies == 'highest'"
+        run: "composer update --ansi --no-progress"
+
+      - name: "Install lowest dependencies with composer"
+        if: "matrix.dependencies == 'lowest'"
+        run: "composer update --ansi --no-progress --prefer-lowest --prefer-stable"
 
       - name: "Run unit tests with phpunit/phpunit"
         run: "vendor/bin/phpunit --colors=always --testsuite=unit"
