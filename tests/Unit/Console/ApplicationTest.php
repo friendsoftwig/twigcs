@@ -9,15 +9,15 @@ use FriendsOfTwig\Twigcs\Console\ContainerAwareCommand;
 use FriendsOfTwig\Twigcs\Console\LintCommand;
 use FriendsOfTwig\Twigcs\Console\RegDebugCommand;
 use FriendsOfTwig\Twigcs\Container;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Application as BaseApplication;
 use Symfony\Component\Console\Command\Command;
 
 /**
  * @internal
- *
- * @covers \FriendsOfTwig\Twigcs\Console\Application
  */
+#[CoversClass(Application::class)]
 final class ApplicationTest extends TestCase
 {
     public function testAddCommandWithRegularCommand(): void
@@ -98,11 +98,11 @@ final class ApplicationTest extends TestCase
         self::assertTrue($application->has('regular:command'));
     }
 
-    public function testAddCommandWithSymfony80Plus(): void
+    public function testAddCommandWithSymfony74Plus(): void
     {
-        // Skip this test if we're not on Symfony 8.0+
+        // Skip this test if we're not on Symfony 7.4+
         if (!method_exists(BaseApplication::class, 'addCommand')) {
-            self::markTestSkipped('This test requires Symfony Console 8.0+');
+            self::markTestSkipped('This test requires Symfony Console 7.4+');
         }
 
         $application = new Application(false);
@@ -121,11 +121,11 @@ final class ApplicationTest extends TestCase
         self::assertNotNull($containerAwareCommand->getContainer());
     }
 
-    public function testAddCommandFallsBackToAddWithSymfonyBefore80(): void
+    public function testAddCommandFallsBackToAddWithSymfonyBefore74(): void
     {
-        // Skip this test if we're on Symfony 8.0+
+        // Skip this test if we're on Symfony 7.4+
         if (method_exists(BaseApplication::class, 'addCommand')) {
-            self::markTestSkipped('This test requires Symfony Console < 8.0');
+            self::markTestSkipped('This test requires Symfony Console < 7.4');
         }
 
         $application = new Application(false);
@@ -144,7 +144,7 @@ final class ApplicationTest extends TestCase
         self::assertNotNull($containerAwareCommand->getContainer());
 
         // Test that callable throws exception on old versions
-        $callable = function () {
+        $callable = static function () {
             return new Command('callable:command');
         };
 
