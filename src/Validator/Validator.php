@@ -32,7 +32,7 @@ class Validator
             $this->collectedData[$rule::class] = $rule->collect();
         }
 
-        usort($violations, function (Violation $a, Violation $b) {
+        usort($violations, static function (Violation $a, Violation $b) {
             return $a->getLine() - $b->getLine();
         });
 

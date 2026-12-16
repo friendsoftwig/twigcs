@@ -9,7 +9,7 @@ class ContainerAwareCommand extends Command
 {
     private ?Container $container = null;
 
-    public function setContainer(Container $container)
+    public function setContainer(Container $container): void
     {
         $this->container = $container;
     }

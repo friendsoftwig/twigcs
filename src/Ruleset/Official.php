@@ -41,7 +41,7 @@ class Official implements RulesetInterface, TemplateResolverAwareInterface
         ];
     }
 
-    public function setTemplateResolver(TemplateResolverInterface $resolver)
+    public function setTemplateResolver(TemplateResolverInterface $resolver): void
     {
         $this->resolver = $resolver;
     }

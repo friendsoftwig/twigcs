@@ -32,7 +32,7 @@ class ScopedExpression
         return $this->kind;
     }
 
-    public function enqueueString($string)
+    public function enqueueString($string): void
     {
         $array = str_split($string);
 
@@ -41,7 +41,7 @@ class ScopedExpression
         }
     }
 
-    public function enqueue($char, $prev = null, $next = null)
+    public function enqueue($char, $prev = null, $next = null): void
     {
         if ('(' === $char) {
             $this->push(new self('__PARENTHESES__'));
@@ -108,7 +108,7 @@ class ScopedExpression
         return $this;
     }
 
-    public function close()
+    public function close(): void
     {
         if ($this->head instanceof self) {
             if ($this->head->open) {
@@ -121,7 +121,7 @@ class ScopedExpression
         }
     }
 
-    public function push($item)
+    public function push($item): void
     {
         if (($this->head instanceof self) && $this->head->open) {
             $this->head->push($item);
@@ -135,7 +135,7 @@ class ScopedExpression
      * Finds the current active head and its parent, then destroy the active head
      * and put its content inside the parent.
      */
-    public function rollback($char)
+    public function rollback($char): void
     {
         $head = $this;
         $previousHead = null;

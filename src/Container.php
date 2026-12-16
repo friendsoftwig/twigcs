@@ -17,43 +17,43 @@ class Container extends \ArrayObject
 {
     public function __construct()
     {
-        $this['reporter.console'] = function () {
+        $this['reporter.console'] = static function () {
             return new ConsoleReporter();
         };
 
-        $this['reporter.checkstyle'] = function () {
+        $this['reporter.checkstyle'] = static function () {
             return new CheckstyleReporter();
         };
 
-        $this['reporter.junit'] = function () {
+        $this['reporter.junit'] = static function () {
             return new JUnitReporter();
         };
 
-        $this['reporter.emacs'] = function () {
+        $this['reporter.emacs'] = static function () {
             return new EmacsReporter();
         };
 
-        $this['reporter.json'] = function () {
+        $this['reporter.json'] = static function () {
             return new JsonReporter();
         };
 
-        $this['reporter.csv'] = function () {
+        $this['reporter.csv'] = static function () {
             return new CsvReporter();
         };
 
-        $this['reporter.githubAction'] = function () {
+        $this['reporter.githubAction'] = static function () {
             return new GithubActionReporter(new ConsoleReporter());
         };
 
-        $this['reporter.gitlab'] = function (): ReporterInterface {
+        $this['reporter.gitlab'] = static function (): ReporterInterface {
             return new GitLabReporter();
         };
 
-        $this['lexer'] = function () {
+        $this['lexer'] = static function () {
             return new Lexer();
         };
 
-        $this['validator'] = function () {
+        $this['validator'] = static function () {
             return new Validator();
         };
     }

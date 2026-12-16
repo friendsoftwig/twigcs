@@ -3,6 +3,7 @@
 namespace FriendsOfTwig\Twigcs\Tests\Unit\RegEngine;
 
 use FriendsOfTwig\Twigcs\RegEngine\ScopedExpression;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -10,9 +11,7 @@ use PHPUnit\Framework\TestCase;
  */
 final class ScopedExpressionTest extends TestCase
 {
-    /**
-     * @dataProvider provideStringAndDebug
-     */
+    #[DataProvider('provideStringAndDebug')]
     public function testEnqueue(
         string $string,
         string $debug,
@@ -27,7 +26,7 @@ final class ScopedExpressionTest extends TestCase
     /**
      * @return array<string, array<{0: string, 1: string}>
      */
-    public function provideStringAndDebug(): array
+    public static function provideStringAndDebug(): array
     {
         return [
             [

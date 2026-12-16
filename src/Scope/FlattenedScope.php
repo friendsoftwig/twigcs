@@ -72,7 +72,7 @@ class FlattenedScope
     {
         $unused = $this->getUnusedDeclarations();
 
-        $unused = array_filter($unused, function (Declaration $declaration) {
+        $unused = array_filter($unused, static function (Declaration $declaration) {
             $scope = $declaration->getOrigin();
 
             while ('file' !== $scope->getType() && $scope->getParent()) {
@@ -95,7 +95,7 @@ class FlattenedScope
             }
 
             if ($item instanceof Usage) {
-                $unused = array_filter($unused, function ($declaration) use ($item) {
+                $unused = array_filter($unused, static function ($declaration) use ($item) {
                     return $declaration->getName() !== $item->getName();
                 });
             }

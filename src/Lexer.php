@@ -17,7 +17,7 @@ class Lexer extends TwigLexer
     public const PREVIOUS_TOKEN = -1;
     public const NEXT_TOKEN = 1;
 
-    protected function lexExpression()
+    protected function lexExpression(): void
     {
         // collect whitespaces and new lines
         if (preg_match('/\s+/A', $this->code, $match, 0, $this->cursor)) {
@@ -39,7 +39,7 @@ class Lexer extends TwigLexer
         parent::lexExpression();
     }
 
-    protected function lexBlock()
+    protected function lexBlock(): void
     {
         if (empty($this->brackets) && preg_match($this->regexes['lex_block'], $this->code, $match, 0, $this->cursor)) {
             // Collect whitespaces in end blocks
@@ -55,7 +55,7 @@ class Lexer extends TwigLexer
         }
     }
 
-    protected function lexVar()
+    protected function lexVar(): void
     {
         if (empty($this->brackets) && preg_match($this->regexes['lex_var'], $this->code, $match, 0, $this->cursor)) {
             // Collect whitespaces in end blocks
@@ -71,7 +71,7 @@ class Lexer extends TwigLexer
         }
     }
 
-    protected function lexComment()
+    protected function lexComment(): void
     {
         if (!preg_match($this->regexes['lex_comment'], $this->code, $match, \PREG_OFFSET_CAPTURE, $this->cursor)) {
             throw new SyntaxError('Unclosed comment.', $this->lineno, $this->columnno, $this->source);
@@ -88,7 +88,7 @@ class Lexer extends TwigLexer
      * @param int    $type
      * @param string $value
      */
-    protected function pushToken($type, $value = '')
+    protected function pushToken($type, $value = ''): void
     {
         // do not push empty text tokens
         if (Token::TEXT_TYPE === $type && '' === $value) {
@@ -108,7 +108,7 @@ class Lexer extends TwigLexer
     /**
      * @param string $text
      */
-    protected function moveCursor($text)
+    protected function moveCursor($text): void
     {
         $lineCount = substr_count($text, "\n");
         $movement = strlen($text);

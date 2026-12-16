@@ -9,9 +9,8 @@ use PHPUnit\Framework;
 
 /**
  * @internal
- *
- * @covers \FriendsOfTwig\Twigcs\Container
  */
+#[Framework\Attributes\CoversClass(Twigcs\Container::class)]
 final class ContainerTest extends Framework\TestCase
 {
     public function testGetThrowsRuntimeExceptionWhenServiceHasNotBeenRegisteredForKey(): void

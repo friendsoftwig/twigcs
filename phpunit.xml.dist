@@ -4,20 +4,23 @@
     xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
     backupGlobals="false"
     bootstrap="vendor/autoload.php"
+    cacheDirectory=".build/phpunit/cache"
     colors="true"
-    verbose="true"
+    displayDetailsOnPhpunitDeprecations="true"
+    displayDetailsOnTestsThatTriggerDeprecations="true"
+    displayDetailsOnTestsThatTriggerErrors="true"
+    displayDetailsOnTestsThatTriggerNotices="true"
+    displayDetailsOnTestsThatTriggerWarnings="true"
+    failOnDeprecation="true"
+    failOnNotice="true"
+    failOnPhpunitDeprecation="true"
+    failOnWarning="true"
 >
-    <coverage includeUncoveredFiles="true" processUncoveredFiles="true">
+    <source ignoreSuppressionOfDeprecations="true">
         <include>
             <directory suffix=".php">src</directory>
         </include>
-    </coverage>
-    <listeners>
-        <listener class="Symfony\Bridge\PhpUnit\SymfonyTestsListener"/>
-    </listeners>
-    <php>
-        <env name="SYMFONY_DEPRECATIONS_HELPER" value="max[self]=0"/>
-    </php>
+    </source>
     <testsuites>
         <testsuite name="functional">
             <directory>tests/Functional/</directory>

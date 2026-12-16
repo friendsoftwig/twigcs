@@ -16,7 +16,7 @@ class Handler
         $this->parent = $parent;
     }
 
-    public function __invoke(RuleChecker $ruleChecker, Report $report, array $captures)
+    public function __invoke(RuleChecker $ruleChecker, Report $report, array $captures): void
     {
         $errors = call_user_func($this->callback, $ruleChecker, $report, $captures);
 
@@ -34,13 +34,13 @@ class Handler
 
     public function noop(): self
     {
-        return $this->attach(function () {
+        return $this->attach(static function () {
         });
     }
 
     public function enforceSpaceOrLineBreak(string $type, int $size, string $message): self
     {
-        return $this->attach(function (RuleChecker $ruleChecker, Report $report, array $captures) use ($type, $size, $message) {
+        return $this->attach(static function (RuleChecker $ruleChecker, Report $report, array $captures) use ($type, $size, $message) {
             foreach ($captures[$type] ?? [] as $capture) {
                 $text = $capture->getText();
 
@@ -56,7 +56,7 @@ class Handler
 
     public function enforceSize(string $type, int $size, string $message): self
     {
-        return $this->attach(function (RuleChecker $ruleChecker, Report $report, array $captures) use ($type, $size, $message) {
+        return $this->attach(static function (RuleChecker $ruleChecker, Report $report, array $captures) use ($type, $size, $message) {
             foreach ($captures[$type] ?? [] as $capture) {
                 if (strlen($capture->getText()) !== $size) {
                     $replacedMessage = str_replace('%quantity%', $size, $message);
@@ -70,7 +70,7 @@ class Handler
 
     public function delegate(string $type, string $ruleset): self
     {
-        return $this->attach(function (RuleChecker $ruleChecker, Report $report, array $captures) use ($type, $ruleset) {
+        return $this->attach(static function (RuleChecker $ruleChecker, Report $report, array $captures) use ($type, $ruleset) {
             foreach ($captures[$type] ?? [] as $subExpr) {
                 $ruleChecker->subCheck($report, $ruleset, $subExpr);
             }

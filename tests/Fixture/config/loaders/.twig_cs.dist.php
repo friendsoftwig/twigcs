@@ -18,5 +18,5 @@ return Twigcs\Config\Config::create()
     ->setSeverity('warning')
     ->setReporter('console')
     ->setName('my-config')
-    ->setRuleSet(FriendsOfTwig\Twigcs\Ruleset\Official::class)
+    ->setRuleSet(Twigcs\Ruleset\Official::class)
 ;

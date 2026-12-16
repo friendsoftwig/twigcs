@@ -66,7 +66,7 @@ class RegDebugCommand extends ContainerAwareCommand
             $io->listing($ruleChecker->getLog());
 
             if (count($report->getErrors())) {
-                $io->listing(array_map(function ($error) {
+                $io->listing(array_map(static function ($error) {
                     return sprintf('<error>%s at col %s</error>', $error->getReason(), $error->getColumn());
                 }, $report->getErrors()));
             }

@@ -23,7 +23,7 @@ class Report
 
     public function getErrors(): array
     {
-        usort($this->errors, function ($a, $b) {
+        usort($this->errors, static function ($a, $b) {
             return $a->getColumn() <=> $b->getColumn();
         });
 

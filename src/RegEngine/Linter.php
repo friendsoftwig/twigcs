@@ -18,7 +18,7 @@ class Linter
         $this->stringSanitizer = new StringSanitizer();
     }
 
-    public function explain()
+    public function explain(): void
     {
         $this->ruleChecker->explain();
     }

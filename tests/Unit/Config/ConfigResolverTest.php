@@ -10,9 +10,8 @@ use Symfony\Component\Filesystem;
 
 /**
  * @internal
- *
- * @covers \FriendsOfTwig\Twigcs\Config\ConfigResolver
  */
+#[Framework\Attributes\CoversClass(Twigcs\Config\ConfigResolver::class)]
 final class ConfigResolverTest extends Framework\TestCase
 {
     protected function setUp(): void
@@ -28,7 +27,7 @@ final class ConfigResolverTest extends Framework\TestCase
     public function testGetConfigFileReturnsNullWhenConfigOptionHasNotBeenSpecifiedAndDefaultConfigFilesDoNotExist(): void
     {
         $configResolver = new Twigcs\Config\ConfigResolver(
-            $this->createStub(Twigcs\Container::class),
+            self::createStub(Twigcs\Container::class),
             self::temporaryDirectory(),
             []
         );
@@ -36,9 +35,7 @@ final class ConfigResolverTest extends Framework\TestCase
         self::assertNull($configResolver->getConfigFile());
     }
 
-    /**
-     * @dataProvider provideDefaultConfigFileName
-     */
+    #[Framework\Attributes\DataProvider('provideDefaultConfigFileName')]
     public function testGetConfigFileThrowsInvalidConfigurationExceptionWhenConfigOptionHasNotBeenSpecifiedAndDefaultConfigFileExistsButDoesNotReturnConfig(string $defaultConfigFileName): void
     {
         $defaultConfigFilePath = sprintf(
@@ -53,7 +50,7 @@ final class ConfigResolverTest extends Framework\TestCase
         );
 
         $configResolver = new Twigcs\Config\ConfigResolver(
-            $this->createStub(Twigcs\Container::class),
+            self::createStub(Twigcs\Container::class),
             self::temporaryDirectory(),
             []
         );
@@ -63,9 +60,7 @@ final class ConfigResolverTest extends Framework\TestCase
         $configResolver->getConfigFile();
     }
 
-    /**
-     * @dataProvider provideDefaultConfigFileName
-     */
+    #[Framework\Attributes\DataProvider('provideDefaultConfigFileName')]
     public function testGetConfigFileReturnsConfigFileWhenConfigOptionHasNotBeenSpecifiedAndDefaultConfigFileExistAndReturnsConfig(string $defaultConfigFileName): void
     {
         $defaultConfigFilePath = sprintf(
@@ -75,10 +70,10 @@ final class ConfigResolverTest extends Framework\TestCase
         );
 
         $defaultConfigFileContent = <<<PHP
-<?php
+            <?php
 
-return FriendsOfTwig\Twigcs\Config\Config::create();
-PHP;
+            return FriendsOfTwig\Twigcs\Config\Config::create();
+            PHP;
 
         self::fileSystem()->dumpFile(
             $defaultConfigFilePath,
@@ -86,7 +81,7 @@ PHP;
         );
 
         $configResolver = new Twigcs\Config\ConfigResolver(
-            $this->createStub(Twigcs\Container::class),
+            self::createStub(Twigcs\Container::class),
             self::temporaryDirectory(),
             []
         );
@@ -95,13 +90,12 @@ PHP;
     }
 
     /**
-     * @dataProvider provideDefaultConfigFileNameAndAvailableDefaultConfigFileNames
-     *
      * @param array<int, string> $availableDefaultConfigFileNames
      */
+    #[Framework\Attributes\DataProvider('provideDefaultConfigFileNameAndAvailableDefaultConfigFileNames')]
     public function testGetConfigFileReturnsConfigFileWhenConfigOptionHasNotBeenSpecifiedAndMultipleDefaultConfigFilesExistsAndReturnConfigs(
         string $defaultConfigFileName,
-        array $availableDefaultConfigFileNames
+        array $availableDefaultConfigFileNames,
     ): void {
         $defaultConfigFilePath = sprintf(
             '%s/%s',
@@ -110,10 +104,10 @@ PHP;
         );
 
         $defaultConfigFileContent = <<<PHP
-<?php
+            <?php
 
-return FriendsOfTwig\Twigcs\Config\Config::create();
-PHP;
+            return FriendsOfTwig\Twigcs\Config\Config::create();
+            PHP;
 
         foreach ($availableDefaultConfigFileNames as $availableDefaultConfigFileName) {
             $availableDefaultConfigFilePath = sprintf(
@@ -129,7 +123,7 @@ PHP;
         }
 
         $configResolver = new Twigcs\Config\ConfigResolver(
-            $this->createStub(Twigcs\Container::class),
+            self::createStub(Twigcs\Container::class),
             self::temporaryDirectory(),
             []
         );
@@ -140,7 +134,7 @@ PHP;
     /**
      * @return array<int, array{0: string, 1: array<int, string>}>
      */
-    public function provideDefaultConfigFileNameAndAvailableDefaultConfigFileNames(): array
+    public static function provideDefaultConfigFileNameAndAvailableDefaultConfigFileNames(): array
     {
         return [
             [
@@ -184,7 +178,7 @@ PHP;
         );
 
         $configResolver = new Twigcs\Config\ConfigResolver(
-            $this->createStub(Twigcs\Container::class),
+            self::createStub(Twigcs\Container::class),
             self::temporaryDirectory(),
             [
                 'config' => $configFilePath,
@@ -209,7 +203,7 @@ PHP;
         );
 
         $configResolver = new Twigcs\Config\ConfigResolver(
-            $this->createStub(Twigcs\Container::class),
+            self::createStub(Twigcs\Container::class),
             self::temporaryDirectory(),
             [
                 'config' => $configFilePath,
@@ -229,10 +223,10 @@ PHP;
         );
 
         $configFileContent = <<<PHP
-<?php
+            <?php
 
-return FriendsOfTwig\Twigcs\Config\Config::create();
-PHP;
+            return FriendsOfTwig\Twigcs\Config\Config::create();
+            PHP;
 
         self::fileSystem()->dumpFile(
             $configFilePath,
@@ -240,7 +234,7 @@ PHP;
         );
 
         $configResolver = new Twigcs\Config\ConfigResolver(
-            $this->createStub(Twigcs\Container::class),
+            self::createStub(Twigcs\Container::class),
             self::temporaryDirectory(),
             [
                 'config' => $configFilePath,
@@ -250,9 +244,7 @@ PHP;
         self::assertSame($configFilePath, $configResolver->getConfigFile());
     }
 
-    /**
-     * @dataProvider provideDefaultConfigFileName
-     */
+    #[Framework\Attributes\DataProvider('provideDefaultConfigFileName')]
     public function testGetConfigFileReturnsConfigFileWhenConfigOptionHasBeenSpecifiedAndBothConfigFileAndDefaultConfigFileExistAndReturnConfigs(string $defaultConfigFileName): void
     {
         $configFilePath = sprintf(
@@ -267,10 +259,10 @@ PHP;
         );
 
         $configFileContent = <<<PHP
-<?php
+            <?php
 
-return FriendsOfTwig\Twigcs\Config\Config::create();
-PHP;
+            return FriendsOfTwig\Twigcs\Config\Config::create();
+            PHP;
 
         self::fileSystem()->dumpFile(
             $configFilePath,
@@ -283,7 +275,7 @@ PHP;
         );
 
         $configResolver = new Twigcs\Config\ConfigResolver(
-            $this->createStub(Twigcs\Container::class),
+            self::createStub(Twigcs\Container::class),
             self::temporaryDirectory(),
             [
                 'config' => $configFilePath,
@@ -296,7 +288,7 @@ PHP;
     /**
      * @return \Generator<string, array{0: string}>
      */
-    public function provideDefaultConfigFileName(): \Generator
+    public static function provideDefaultConfigFileName(): \Generator
     {
         $defaultConfigFileNames = [
             '.twig_cs',
